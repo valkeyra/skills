@@ -1,0 +1,31 @@
+{
+  "description": "Valkeyra guard rail: refuses agent commands and file reads that the Valkeyra rules forbid (fails closed).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3",
+            "args": ["-I", "-S", "${CLAUDE_PLUGIN_ROOT}/hooks/guard.py"],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3",
+            "args": ["-I", "-S", "${CLAUDE_PLUGIN_ROOT}/hooks/guard.py"],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

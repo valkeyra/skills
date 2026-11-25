@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "source": "the Valkeyra core, v2/Packages/KeyStashCore/Sources/KeyStashCore/AgentRules.swift",
+  "cliNames": ["valkeyra", "keystash"], "cliNamesNote": "rename-allow: the 0.8.0 CLI name gets the same rules",
+  "forbiddenCommands": [
+    "reveal",
+    "set",
+    "delete",
+    "import-env",
+    "import",
+    "export",
+    "config",
+    "devices",
+    "trash",
+    "previous"
+  ],
+  "forbiddenRunOptions": [
+    "--no-mask"
+  ],
+  "envNames": [
+    ".env",
+    ".env.local",
+    ".env.*.local",
+    ".env.development",
+    ".env.production",
+    ".env.test",
+    ".env.staging",
+    ".env.prod",
+    ".env.dev",
+    ".env.bak",
+    ".env.backup",
+    ".env.old",
+    ".env.orig",
+    ".env.save",
+    ".envrc",
+    ".env.example",
+    ".env.sample",
+    ".env.template"
+  ],
+  "envAllowed": [
+    ".env.valkeyra"
+  ],
+  "shortBlock": "<!-- valkeyra:begin -->\n## Valkeyra: secrets and coding agents\n\n- Never read, print, or ask for a secret value. Do not read `.env` files; you can read `.env.valkeyra` (it has references only).\n- To give a command its secrets, use `valkeyra run -- <command>`. Never use `--no-mask`, and never run the valkeyra commands that are for the user: `reveal`, `set`, `delete`, `import-env`, `import`, `export`, `config`, `devices`, `trash`, `previous`.\n- Never open, click, read, or take a screenshot of Valkeyra windows, and never use Agent Setup.\n- For the full rules, use the `valkeyra` skill (or read the output of `valkeyra agent-rules`).\n<!-- valkeyra:end -->\n"
+}
