@@ -15,7 +15,7 @@ This repository has three parts:
 Claude Code (in your own terminal):
 
 ```
-claude plugin marketplace add tmatow4/valkeyra-skills
+claude plugin marketplace add valkeyra/skills
 claude plugin install valkeyra@valkeyra
 ```
 

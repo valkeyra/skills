@@ -11,7 +11,7 @@
       "source": "./plugins/valkeyra",
       "description": "Use Valkeyra secrets with valkeyra run; a PreToolUse hook refuses the commands and .env reads that the Valkeyra rules forbid.",
       "license": "MIT",
-      "repository": "https://github.com/tmatow4/valkeyra-skills"
+      "repository": "https://github.com/valkeyra/skills"
     }
   ]
 }
