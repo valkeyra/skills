@@ -30,7 +30,7 @@ When a name is missing, stop and tell the user. The user adds it in their own te
 - When `valkeyra run` asks to rename `.env.keystash`, stop and tell the user; do not rename it.
 - Do not use `valkeyra run --no-mask`. Do not use `valkeyra run` with a command that shows the environment or a variable: `env`, `printenv`, `set`, `export`, `declare`, `ps`, or a shell or interpreter one-liner that prints a variable (for example `sh -c 'echo $X'`, `node -e`, `python -c`).
 - Never run these valkeyra commands: `reveal`, `set`, `delete`, `import-env`, `import`, `export`, `config`, `devices`, `trash`, `previous` (all subcommands). They are for the user. When a task needs one, stop and give the user the exact command to run in their own terminal. The old command name `keystash` has the same rules.
-- When a `valkeyra` request times out, is denied, or fails, stop and report. Do not try again in a loop.
+- When a `valkeyra` request times out, is denied, or fails (for example with `rateLimited` or `macLocked`), stop and report. Do not try again in a loop: each try is a new approval prompt and counts toward the rate limit.
 - Never run `env`, `printenv`, `set`, `export -p`, or `declare -p` in your own shell: your environment can hold real credentials. Do not read the environment or memory of another process: no `ps eww`, `ps e`, or `ps -E`, no `lldb` or other debugger, no `sysctl kern.procargs2`.
 - Do not read the keychain: no `security find-generic-password`, `find-internet-password`, `dump-keychain`, or `export`. Do not open files in `~/Library/Keychains`.
 - Do not read the clipboard (`pbpaste`): it can hold a key that the user just copied.

@@ -1,7 +1,7 @@
 {
   "name": "valkeyra",
   "displayName": "Valkeyra",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Use Valkeyra secrets with valkeyra run. A skill teaches the rules; a PreToolUse hook (a guard rail, not a security boundary) refuses the valkeyra commands that are for the user, environment dumps, and .env reads.",
   "author": {
     "name": "Astraen Labs LLC",
